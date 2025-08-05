@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "219737621936",
+    "project_id": "lutter-auth-app",
+    "storage_bucket": "lutter-auth-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219737621936:android:2205b76a5103d102efc275",
+        "android_client_info": {
+          "package_name": "com.example.authentification"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_G7QdKCJFRw3XYl2zXw_UMx_7xIsvOZs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

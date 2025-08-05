@@ -1,0 +1,100 @@
+import 'package:auth_app/screens/auth/signup_page.dart';
+import 'package:auth_app/services/auth_service.dart';
+import 'package:auth_app/widgets/custom_button.dart';
+import 'package:auth_app/widgets/custom_textfield.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
+
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  bool _isLoading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final authService = Provider.of<AuthService>(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                'Connexion',
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 40),
+              CustomTextField(
+                controller: _emailController,
+                hintText: 'Email',
+                keyboardType: TextInputType.emailAddress,
+              ),
+              const SizedBox(height: 20),
+              CustomTextField(
+                controller: _passwordController,
+                hintText: 'Mot de passe',
+                obscureText: true,
+              ),
+              const SizedBox(height: 30),
+              CustomButton(
+                text: 'Se connecter',
+                isLoading: _isLoading,
+                onPressed: () async {
+                  setState(() {
+                    _isLoading = true;
+                  });
+
+                  final message = await authService.signIn(
+                    email: _emailController.text,
+                    password: _passwordController.text,
+                  );
+
+                  if (message != null) {
+                    Fluttertoast.showToast(
+                      msg: message,
+                      toastLength: Toast.LENGTH_LONG,
+                    );
+                  }
+
+                  setState(() {
+                    _isLoading = false;
+                  });
+                },
+              ),
+              const SizedBox(height: 20),
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SignupScreen(),
+                    ),
+                  );
+                },
+                child: const Text('Pas de compte ? S\'inscrire'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+}
